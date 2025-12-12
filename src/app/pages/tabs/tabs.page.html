@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>LifeSync</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-tabs>
+  <ion-router-outlet></ion-router-outlet>
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home" href="/tabs/home">
+      <ion-label>Home</ion-label>
+    </ion-tab-button>
+    <ion-tab-button tab="friends" href="/tabs/friends">
+      <ion-label>Friends</ion-label>
+      <span *ngIf="unreadTotal>0" class="tab-badge">{{ unreadTotal }}</span>
+    </ion-tab-button>
+    <ion-tab-button tab="notifications" href="/tabs/notifications">
+      <ion-label>Notifications</ion-label>
+      <span *ngIf="notifService?.getNotifications(auth.getCurrentUser() || '').length>0" class="tab-badge notif">{{ notifService.getNotifications(auth.getCurrentUser() || '').length }}</span>
+    </ion-tab-button>
+    <ion-tab-button tab="settings" href="/tabs/settings">
+      <ion-label>Settings</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+  <div class="incoming-toast" [class.show]="overlayVisible">
+    <div class="incoming-inner" (click)="overlayFriend && openChat(overlayFriend)" role="button" aria-label="Open chat">
+      <div class="avatar">{{ overlayAvatar }}</div>
+      <div class="body">
+        <div class="name">{{ overlayName }}</div>
+        <div class="preview">{{ overlayPreview }}</div>
+      </div>
+      <div class="more" *ngIf="moreCount>0">+{{ moreCount }}</div>
+    </div>
+  </div>
+</ion-tabs>

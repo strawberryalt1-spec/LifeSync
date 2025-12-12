@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-button slot="start" class="small-action" (click)="back()">&lt;</ion-button>
+    <ion-title>Chat with {{ friend }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="small-action" (click)="clearChat()">Clear Chat</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="messages">
+    <div *ngFor="let m of messages; let i = index" [class.me]="m.sender===current" class="msg-row">
+      <div class="bubble">
+        <div class="text">{{ m.msg }}</div>
+        <div class="meta">
+          {{ m.time }} · {{ m.sender }}
+          <span *ngIf="m.sender===current" class="msg-status"> &nbsp;· {{ (m.seenBy && m.seenBy[friend]) ? 'Seen' : 'Sent' }}</span>
+        </div>
+        <div class="msg-actions" *ngIf="m.sender===current">
+          <ion-button size="small" class="small-action" (click)="removeMessage(i)">Remove</ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-chat">
+    <ion-input [(ngModel)]="text" placeholder="Message" class="chat-input"></ion-input>
+    <ion-button (click)="send()">Send</ion-button>
+  </div>
+</ion-content>

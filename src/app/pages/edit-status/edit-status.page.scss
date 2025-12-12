@@ -1,0 +1,21 @@
+:host {
+	display:block;
+	padding:12px;
+}
+.edit-head { margin-bottom:8px }
+.emoji-row { display:flex;gap:8px;margin-bottom:12px }
+.emoji-row button { font-size:26px;padding:8px;border-radius:8px;border:1px solid var(--muted-border);background:var(--muted-surface) }
+.emoji-row button.selected { border:2px solid var(--app-text);background:var(--surface) }
+.status-input { margin-bottom:12px }
+
+:host {
+	background: var(--app-bg);
+	color: var(--app-text);
+}
+
+:host ::ng-deep ion-input {
+	color: var(--app-text);
+}
+
+/* Dark-mode overrides handled by body.dark class from Ionic */
+

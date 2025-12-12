@@ -1,0 +1,25 @@
+/* Settings page theme-aware styles */
+:host {
+	display: block;
+	background: var(--app-bg);
+	color: var(--app-text);
+}
+
+ion-header, ion-toolbar {
+	background: var(--surface) !important;
+	color: var(--app-text) !important;
+}
+
+ion-content { background: transparent }
+
+.settings-actions { padding: 16px }
+
+/* Form text and labels use app-text for readability; leave button colors to .small-action */
+ion-item, ion-label, ion-toggle, .settings-actions div {
+	color: var(--app-text) !important;
+	--color: var(--app-text) !important;
+}
+
+/* Ensure the username display on the right uses app text color */
+.username-value { color: var(--app-text) !important; margin-left: auto; --color: var(--app-text) }
+

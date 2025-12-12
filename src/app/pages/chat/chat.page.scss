@@ -1,0 +1,22 @@
+:host {
+  display:block;
+}
+.messages {
+  padding-bottom:90px; /* space for chat input */
+}
+.msg-row { display:flex;margin:6px 0 }
+.msg-row.me { justify-content:flex-end }
+.bubble { max-width:78%; padding:10px 12px; border-radius:12px; background:var(--bubble-bg); color:var(--app-text) }
+.msg-row.me .bubble { background:var(--bubble-me-bg); color:var(--app-text) }
+.meta { font-size:11px;color:var(--muted);margin-top:6px }
+.bottom-chat {
+  position:fixed;left:8px;right:8px;bottom:64px;display:flex;gap:8px;align-items:center;padding:10px;background:var(--surface);border-radius:10px;box-shadow:var(--shadow-elev);z-index:700
+}
+.chat-input { flex:1 }
+
+/* Ensure input and bubbles readable in light mode; dark mode handled by body.dark */
+:host {
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+:host ::ng-deep ion-input { color: var(--app-text) }

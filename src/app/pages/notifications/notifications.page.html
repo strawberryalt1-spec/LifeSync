@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Notifications</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+    <ion-button class="small-action" (click)="clearAll()">Clear all</ion-button>
+  </div>
+  <ion-list>
+    <ion-item *ngFor="let n of notifications; let i = index">
+      <ion-label>
+        <h3>{{ n.friend | titlecase }}</h3>
+        <p>{{ n.text }}</p>
+        <div class="notif-meta">
+          <small *ngIf="n.date">Date: {{ n.date }}</small>
+          <small *ngIf="n.note"> · Note: {{ n.note }}</small>
+        </div>
+        <small *ngIf="n.time">{{ n.time }}</small>
+      </ion-label>
+      <ion-button slot="end" class="small-action" (click)="remove(i)">Remove</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

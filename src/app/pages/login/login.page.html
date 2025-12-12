@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar class="page-toolbar">
+    <ion-title>LifeSync — Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" [fullscreen]="true">
+  <ion-list>
+    <ion-item>
+      <ion-label position="stacked">Username</ion-label>
+      <ion-input [(ngModel)]="username" placeholder="Enter username" clear-input></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Password</ion-label>
+      <ion-input [(ngModel)]="password" type="password" placeholder="Enter password"></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <div style="padding:16px">
+    <ion-button expand="block" class="small-action" (click)="login()" style="min-height:48px">Login</ion-button>
+    <div style="text-align:center;margin-top:12px">
+      <ion-button expand="block" class="small-action" (click)="goToSignup()">Sign up</ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,407 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/* Light-only app: do not import dark palettes */
+
+/* App theme variables */
+:root {
+	/* Clean light-only palette */
+	--app-bg: #ffffff;
+	--app-text: #0b0b0b;
+	--surface: #ffffff;
+	--muted: #666666;
+	--primary: #000000;
+	--control-min-height: 48px;
+	--control-padding: 16px;
+	--control-bg: #ffffff;
+	--muted-surface: #f7f8fb;
+	--picker-bg: #ffffff;
+	--bubble-bg: #f3f4f6;
+	--bubble-me-bg: #e6fff0;
+	--muted-border: #e6e9ee;
+	--shadow-elev: 0 6px 18px rgba(15, 23, 42, 0.06);
+
+	/* Header/tab/button defaults for light-only UI */
+	--btn-text: #ffffff;
+	/* Make primary buttons black by default */
+	--btn-bg: #000000;
+	--surface-text: var(--app-text);
+	--header-text: var(--app-text);
+	--tab-text: #666666;
+	--tab-text-active: #000000;
+
+	/* Ensure Ionic's ion-color variables are also black so clear/outline buttons follow */
+	--ion-color-primary: #000000;
+	--ion-color-primary-contrast: #ffffff;
+	--ion-color-primary-rgb: 0,0,0;
+	--ion-color-secondary: #000000;
+	--ion-color-tertiary: #000000;
+}
+
+/* Make controls mobile-first: full width, min height, padding */
+ion-button, button {
+	min-height: var(--control-min-height) !important;
+	padding: 0 var(--control-padding) !important;
+}
+
+/* Make ionic buttons use paired btn colors */
+ion-button, button, .btn, .ion-button {
+	background: var(--btn-bg) !important;
+	color: var(--btn-text) !important;
+	border: 0;
+	border-radius: 10px;
+	box-shadow: var(--shadow-elev);
+}
+
+/* Force all ion button color variants and ion-color utilities to use black primary */
+ion-button[color], ion-button[color="primary"], ion-button[color="secondary"], ion-button[color="tertiary"], ion-button[color="medium"], ion-button[color="danger"],
+.ion-color, .ion-color-primary, .ion-color-secondary, .ion-color-tertiary, .ion-color-medium {
+  background: var(--btn-bg) !important;
+  color: var(--btn-text) !important;
+  --background: var(--btn-bg) !important;
+  --color: var(--btn-text) !important;
+  box-shadow: var(--shadow-elev) !important;
+}
+
+/* Header and tab text colors */
+ion-header, ion-toolbar, ion-title, .toolbar-title {
+	color: var(--header-text) !important;
+}
+
+/* Ensure toolbar titles are explicitly dark (black) for visibility */
+ion-toolbar ion-title, ion-toolbar .toolbar-title, ion-header .toolbar-title {
+	color: var(--app-text) !important;
+}
+
+ion-tab-bar {
+	background: var(--surface) !important;
+	color: var(--tab-text) !important;
+}
+
+/* Make sure tab bar overlays content but doesn't block visibility; increase z-index */
+ion-tab-bar {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 1200;
+}
+
+/* Global bottom safe area: ensure page content has enough bottom padding */
+:root {
+	--global-bottom-padding: calc(88px + env(safe-area-inset-bottom));
+}
+ion-page, .ion-page, ion-content {
+	padding-bottom: var(--global-bottom-padding) !important;
+}
+
+ion-tab-button {
+	color: var(--tab-text) !important;
+}
+
+ion-tab-button[aria-selected="true"] {
+	color: var(--tab-text-active) !important;
+}
+
+ion-input, input, textarea {
+	min-height: var(--control-min-height);
+	padding: 8px 12px;
+	background: var(--control-bg);
+	color: var(--app-text);
+	border-radius: 8px;
+}
+
+/* Surfaces */
+.card, ion-item, .bubble {
+	background: var(--surface) !important;
+	color: var(--surface-text) !important;
+}
+
+/* Ensure main app containers follow the app background and text color
+	 so light mode becomes the inverse of dark mode for the whole app */
+ion-app, ion-router-outlet, ion-content, ion-page, .ion-page {
+	background: var(--app-bg) !important;
+	color: var(--app-text) !important;
+}
+
+/* Stronger rule for non-dark (light) mode to override palette imports */
+html:not(.dark) ion-app,
+html:not(.dark) ion-router-outlet,
+html:not(.dark) ion-content,
+html:not(.dark) ion-page,
+html:not(.dark) .ion-page {
+	background: var(--app-bg) !important;
+	color: var(--app-text) !important;
+}
+
+/* Make headers, footers, toolbars use surface so they invert too */
+ion-header, ion-toolbar, ion-footer, ion-tab-bar {
+	background: var(--surface) !important;
+	color: var(--app-text) !important;
+}
+
+/* Enhanced header/titles */
+ion-toolbar {
+	padding: 10px 16px;
+	border-bottom: 1px solid rgba(0,0,0,0.06);
+	box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+ion-toolbar ion-title, ion-toolbar .toolbar-title {
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.2px;
+	color: var(--app-text) !important;
+}
+
+/* Global header images */
+.global-header {
+  --background: linear-gradient(180deg,#ffffff,#fbfbfb) !important;
+  padding: 8px 12px;
+}
+.global-header .header-inner {
+  display:flex; align-items:center; gap:12px;
+}
+.header-icon { width:40px; height:40px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+.header-title { height:28px; }
+
+/* Animated header icon */
+.header-icon {
+	transform-origin: center;
+	animation: headerFloat 3s ease-in-out infinite;
+}
+@keyframes headerFloat {
+	0% { transform: translateY(0) scale(1); }
+	50% { transform: translateY(-6px) scale(1.02); }
+	100% { transform: translateY(0) scale(1); }
+}
+
+/* Make the global header fixed to the very top so it never pushes content down visually */
+ion-toolbar.global-header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 64px;
+	z-index: 1100;
+	display: flex;
+	align-items: center;
+	padding: 8px 12px;
+	background: var(--surface) !important;
+}
+
+/* Hide page-local headers to avoid duplication; pages can opt-in by adding `show-page-header` to ion-page */
+ion-page ion-header { display: none !important; }
+ion-page.show-page-header ion-header { display: block !important; }
+
+/* Ensure page content is visible below the global header
+	 Apply padding to ion-page and ion-content so top of main isn't hidden. */
+ion-page, .ion-page, ion-content {
+	padding-top: calc(64px + env(safe-area-inset-top)) !important;
+	box-sizing: border-box;
+}
+
+/* Pages that opt-in to show their own header should remove extra padding */
+ion-page.show-page-header, ion-page.show-page-header ion-content {
+	padding-top: calc(64px + env(safe-area-inset-top)) !important;
+}
+
+/* Make small action buttons (add/chat) consistent */
+.small-action {
+	background: var(--btn-bg) !important;
+	color: var(--btn-text) !important;
+	border-radius: 10px;
+	padding: 8px 10px;
+	box-shadow: var(--shadow-elev);
+}
+
+/* Ensure small-action forces filled black appearance even if button has fill="clear" */
+ion-button.small-action, ion-button.small-action[fill], .small-action {
+	background: var(--btn-bg) !important;
+	color: var(--btn-text) !important;
+	--background: var(--btn-bg) !important;
+	--color: var(--btn-text) !important;
+}
+
+/* Design refresh additions */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+html, body {
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	background: var(--app-bg) !important;
+	color: var(--app-text) !important;
+}
+
+/* Container helpers */
+.app-container {
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 18px 16px;
+}
+
+/* Cards */
+.card, ion-card {
+	border-radius: 14px;
+	padding: 14px;
+	background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+	box-shadow: 0 8px 30px rgba(15,23,42,0.06);
+	border: 1px solid rgba(10,10,10,0.04);
+}
+
+/* List items */
+ion-list ion-item {
+	border-radius: 10px;
+	margin: 6px 0;
+	--inner-padding-start: 12px;
+	--inner-padding-end: 12px;
+}
+
+ion-item:hover {
+	background: rgba(0,0,0,0.02);
+}
+
+/* Avatars */
+ion-avatar {
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	overflow: hidden;
+	background: linear-gradient(180deg,#f6f7fb,#ffffff);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+ion-icon[slot="start"] {
+	color: rgba(0,0,0,0.6);
+}
+
+/* Inputs */
+ion-input, input, textarea {
+	border: 1px solid var(--muted-border);
+	transition: box-shadow .12s ease, border-color .12s ease;
+}
+
+ion-input:focus, input:focus, textarea:focus {
+	outline: none;
+	border-color: rgba(0,0,0,0.14);
+	box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+}
+
+/* Buttons: subtle rounded pill with elevation */
+ion-button, .btn, button {
+	border-radius: 12px;
+	padding: 10px 14px;
+	transition: transform .08s ease, box-shadow .12s ease, opacity .08s ease;
+}
+
+ion-button:active, button:active {
+	transform: translateY(1px) scale(.998);
+}
+
+/* Primary outlined style fallback */
+ion-button[fill="outline"], .btn.outline {
+	background: transparent !important;
+	color: var(--app-text) !important;
+	border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* Toolbars & headers */
+ion-header ion-toolbar {
+	background: linear-gradient(180deg, #ffffff, #fbfbfb) !important;
+	border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+ion-toolbar .toolbar-title {
+	font-weight: 700;
+	font-size: 18px;
+}
+
+/* Hero style used on Home */
+.hero {
+	background: linear-gradient(135deg, #000000 0%, #141414 100%);
+	color: #fff;
+	border-radius: 14px;
+	padding: 18px;
+	box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+/* Chat bubbles */
+.bubble {
+	display: inline-block;
+	max-width: 74%;
+	padding: 10px 12px;
+	border-radius: 12px;
+	margin: 6px 0;
+	background: #f3f4f6;
+	color: var(--app-text);
+	box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+}
+.bubble.me {
+	background: linear-gradient(180deg,#000000,#111111);
+	color: #fff;
+	border-bottom-right-radius: 4px;
+}
+
+/* Calendar day (small) */
+.calendar-day {
+	width: 40px;
+	height: 40px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+}
+
+/* Notifications list */
+.notification-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+/* Small utility */
+.muted { color: var(--muted); }
+
+/* Responsive tweaks */
+@media (max-width: 420px) {
+	.app-container { padding: 12px; }
+	ion-toolbar .toolbar-title { font-size: 16px; }
+	ion-avatar { width: 40px; height: 40px; }
+}
+

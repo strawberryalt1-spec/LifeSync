@@ -1,0 +1,7 @@
+{
+  "name": "LifeSync",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

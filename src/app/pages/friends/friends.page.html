@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Friends</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-input [(ngModel)]="addUsername" placeholder="Add friend username"></ion-input>
+    <ion-button slot="end" class="small-action" (click)="addFriend()">Add</ion-button>
+  </ion-item>
+
+  <div *ngIf="requests?.length">
+    <h3>Requests</h3>
+    <ion-list>
+      <ion-item *ngFor="let r of requests">
+        <ion-label>
+          <h3>{{ r }}</h3>
+        </ion-label>
+        <ion-button slot="end" class="small-action" (click)="accept(r)">Accept</ion-button>
+        <ion-button slot="end" class="small-action" (click)="reject(r)">Reject</ion-button>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <ion-list>
+    <ion-item *ngFor="let f of friends">
+      <ion-avatar slot="start">
+        <div style="font-size:22px">{{ getAvatarFor(f) }}</div>
+      </ion-avatar>
+      <ion-label>
+        <h3 [class.unread]="unread[f] && unread[f] > 0">
+          {{ f }}
+          <small *ngIf="unread[f] && unread[f] > 0" class="unread-badge">+{{ unread[f] }} new</small>
+        </h3>
+      </ion-label>
+      <ion-button slot="end" class="small-action" (click)="openChat(f)">Chat</ion-button>
+      <ion-button slot="end" class="small-action" (click)="unfriend(f)">Unfriend</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,137 @@
+/* Calendar: white background, black text, mobile-first full-width buttons */
+:host {
+	display: block;
+	background: var(--app-bg);
+	color: var(--app-text);
+}
+
+/* ensure content is not hidden by bottom tab bar */
+:host ion-content, :host .ion-page {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+ion-grid {
+	--ion-grid-padding: 8px;
+}
+
+ion-col ion-button {
+	background: var(--control-bg);
+	color: var(--app-text);
+	border: 1px solid var(--muted-border);
+}
+
+ion-col ion-button:hover {
+	background: var(--muted-surface);
+}
+
+/* Picker at bottom (targeted) */
+.bottom-picker {
+	bottom: 56px; /* keep above tab-bar */
+	left: 0;
+	right: 0;
+	background: var(--picker-bg) !important;
+	color: var(--app-text) !important;
+	z-index: 500;
+}
+
+.bottom-chat {
+	bottom: 56px; /* keep above tab-bar */
+	left: 0;
+	right: 0;
+	background: var(--picker-bg) !important;
+	color: var(--app-text) !important;
+	z-index: 500;
+}
+
+.selected-emoji {
+	border: 2px solid var(--app-text);
+}
+
+/* Home page styles */
+.header-row {
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	gap:12px;
+}
+.month { margin:0; font-size:20px }
+.status-block { text-align:right }
+.status-btn { background:var(--surface);border:1px solid var(--muted-border);padding:8px 12px;border-radius:8px;display:flex;gap:8px;align-items:center }
+.status-emoji { font-size:20px; flex: 0 0 auto }
+
+.status-text {
+	flex: 1 1 auto;
+	min-width: 0; /* allow flex children to shrink properly */
+	white-space: normal;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+	text-align: left;
+}
+
+.day-col { padding:6px }
+.day-btn { width:100%; min-height:48px; padding:12px; background:var(--surface); color:var(--app-text); border:1px solid var(--muted-border); border-radius:8px }
+
+.day-emoji { display:block; font-size:18px; line-height:1; margin-bottom:6px }
+.day-number { font-size:14px; font-weight:600 }
+
+/* Hero redesign */
+.hero {
+	background: linear-gradient(180deg,#000000 0%, #0f0f0f 70%);
+	color: #fff;
+	padding: 22px 12px 36px 12px;
+	border-bottom-left-radius: 18px;
+	border-bottom-right-radius: 18px;
+	box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+.hero-inner { max-width:1024px; margin:0 auto; }
+.hero-top { display:flex; align-items:center; justify-content:flex-start; padding-bottom:8px }
+.hero-top .logo { font-weight:700; font-size:18px; color:#fff; background:rgba(255,255,255,0.06); padding:8px 12px; border-radius:10px }
+.hero-center { text-align:center; padding:6px 0 }
+.hero-icon { font-size:44px; margin:6px auto; animation: floaty 3s ease-in-out infinite }
+.hero-title { margin:8px 0 6px 0; font-size:20px; color:#fff }
+.hero-desc { margin:0; color:rgba(255,255,255,0.85) }
+.nav-controls { display:flex; gap:8px; align-items:center; margin-left:10px }
+.nav-btn { background:#000; color:#fff; border-radius:10px; padding:8px 10px; min-width:36px; box-shadow:0 6px 12px rgba(0,0,0,0.12); transition:transform .18s ease, box-shadow .18s ease }
+.nav-btn:hover { transform:translateY(-3px); box-shadow:0 10px 18px rgba(0,0,0,0.16) }
+
+/* make calendar day buttons black by default */
+.day-btn { background: #000 !important; color: #fff !important; border: none; box-shadow: 0 8px 18px rgba(15,23,42,0.08); transition: transform .12s ease, box-shadow .12s ease }
+.day-btn:active { transform: translateY(1px) }
+
+.status-btn { background:#000; color:#fff; border-radius:12px; padding:8px 12px; display:flex; gap:8px; align-items:center; max-width:100%; }
+.status-block { display:flex; align-items:center; gap:8px }
+
+/* Ensure status text is readable on small screens */
+@media (max-width: 480px) {
+	.status-text { font-size: 14px; }
+	.status-btn { padding:8px; }
+}
+
+@keyframes floaty {
+	0% { transform: translateY(0) }
+	50% { transform: translateY(-8px) }
+	100% { transform: translateY(0) }
+}
+
+.bottom-picker {
+	position:fixed; left:8px; right:8px; bottom:64px; background:var(--surface); padding:12px; border-radius:10px; box-shadow:var(--shadow-elev); z-index:600
+}
+.emoji-row { display:flex; gap:10px; padding-bottom:8px; flex-wrap:wrap }
+.emoji-row button { font-size:22px; padding:6px 10px; border-radius:8px; border:1px solid var(--muted-border); background:var(--muted-surface) }
+.emoji-row button.selected { border:2px solid var(--app-text); background:var(--surface) }
+.note-input { margin:8px 0 }
+.picker-actions { display:flex; gap:8px }
+
+/* Hero section */
+.hero {
+	background: #000; /* black hero per request */
+	color: #fff;
+	padding: 28px 16px;
+}
+.hero-inner { max-width:1024px; margin:0 auto; }
+.hero-title { margin:0 0 8px 0; font-size:24px; color:#fff }
+.hero-desc { margin:0; color:#f1f1f1; opacity:0.95 }
+
+/* Make sure the calendar sits below the hero */
+.header-row { margin-top:18px }
+

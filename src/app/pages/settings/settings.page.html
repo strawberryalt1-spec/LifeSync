@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar class="page-toolbar">
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label>Username</ion-label>
+    <div class="username-value" style="margin-left:auto">{{ username }}</div>
+  </ion-item>
+
+  <!-- Dark mode removed; show info text instead -->
+  <ion-item>
+    <ion-label>Theme</ion-label>
+    <div style="margin-left:auto">Light</div>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Avatar</ion-label>
+    <div style="margin-left:auto; display:flex; gap:8px; align-items:center">
+      <div style="font-size:20px">{{ avatar }}</div>
+      <ion-button size="small" class="small-action" (click)="togglePicker()">Set Emoji</ion-button>
+    </div>
+  </ion-item>
+
+  <div *ngIf="showAvatarPicker" style="padding:12px 8px; display:flex; flex-wrap:wrap; gap:8px">
+    <button class="small-action" *ngFor="let a of avatarOptions" (click)="setAvatar(a)" style="font-size:20px">{{ a }}</button>
+  </div>
+
+  <div class="settings-actions" style="padding:16px">
+    <ion-button expand="block" class="small-action" (click)="logout()">Logout</ion-button>
+    <ion-button expand="block" class="small-action" style="margin-top:12px" (click)="removeAccount()">Remove account</ion-button>
+    <!-- Import/Export removed; app now auto-saves to localStorage -->
+  </div>
+</ion-content>

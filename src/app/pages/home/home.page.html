@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Home</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="logo">LifeSync</div>
+      </div>
+      <div class="hero-center">
+        <div class="hero-icon">🎧</div>
+        <h1 class="hero-title">Discover Your Rhythm</h1>
+        <p class="hero-desc">Log daily moods, set statuses and stay in sync with friends.</p>
+      </div>
+      <!-- hero stats removed as requested -->
+    </div>
+  </section>
+
+  <div class="header-row">
+    <div>
+      <h2 class="month">{{ monthLabel }}</h2>
+    </div>
+    <div class="status-block">
+      <button class="status-btn" (click)="goToEditStatus()">
+        <span *ngIf="currentStatusEmoji" class="status-emoji">{{ currentStatusEmoji }}</span>
+        <span class="status-text">{{ currentStatusText || 'Set status' }}</span>
+      </button>
+      <div class="nav-controls">
+        <button class="nav-btn" (click)="prevMonth()">&lt;</button>
+        <button class="nav-btn" (click)="nextMonth()">&gt;</button>
+      </div>
+    </div>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col *ngFor="let d of days" size="3" class="day-col">
+        <button class="day-btn" (click)="openPicker(d)">
+          <ng-container *ngIf="getMoodForDay(d) as m">
+            <span class="day-emoji">{{ m }}</span>
+          </ng-container>
+          <span class="day-number">{{ d }}</span>
+        </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div *ngIf="showPicker" class="bottom-picker">
+    <div class="emoji-row">
+      <button *ngFor="let e of moodEmojis" (click)="selectedEmoji = e" [class.selected]="selectedEmoji===e">{{ e }}</button>
+    </div>
+    <ion-input [(ngModel)]="note" placeholder="Optional note" class="note-input"></ion-input>
+    <div class="picker-actions">
+      <ion-button expand="block" (click)="saveMood()">Save</ion-button>
+      <ion-button expand="block" color="medium" (click)="showPicker=false">Cancel</ion-button>
+    </div>
+  </div>
+</ion-content>

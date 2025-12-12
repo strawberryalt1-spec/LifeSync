@@ -1,0 +1,23 @@
+/* Ensure page backgrounds use theme variables so light mode is inverse of dark mode */
+:host {
+	display: block;
+	background: var(--app-bg);
+	color: var(--app-text);
+}
+
+ion-header, ion-toolbar {
+	background: var(--surface) !important;
+	color: var(--app-text) !important;
+}
+
+ion-content {
+	background: transparent; /* use host background */
+}
+
+.friends-list {
+	padding: 12px;
+}
+
+.unread { font-weight: 700 }
+.unread-badge { margin-left:8px; background:#000; color:#fff; padding:4px 8px; border-radius:12px; font-size:12px }
+

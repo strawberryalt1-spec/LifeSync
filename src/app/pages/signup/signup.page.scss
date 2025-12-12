@@ -1,0 +1,30 @@
+/* Signup page theme and interaction fixes */
+:host {
+	display: block;
+	background: var(--app-bg);
+	color: var(--app-text);
+}
+
+ion-content { background: transparent; position: relative; z-index: 1 }
+
+/* Ensure the submit button is on top and clickable */
+.signup-actions ion-button, .signup-actions ion-button button {
+	pointer-events: auto !important;
+	z-index: 1200;
+}
+
+/* make form items use surface text so visible in light/dark */
+ion-item, ion-label, ion-input {
+	color: var(--surface-text) !important;
+	--color: var(--surface-text) !important;
+}
+
+.signup-actions { padding: 16px }
+
+/* Header style matching login */
+.page-toolbar { padding: 14px 16px; background: var(--surface) !important; box-shadow: 0 2px 8px rgba(0,0,0,0.06) }
+.page-toolbar ion-title { font-size:20px; font-weight:800; color:var(--app-text) }
+
+ion-input { --placeholder-color: rgba(0,0,0,0.45) }
+ion-label { color: rgba(0,0,0,0.65) }
+

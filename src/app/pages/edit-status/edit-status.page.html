@@ -1,0 +1,15 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-button slot="start" class="small-action" (click)="back()">&lt;</ion-button>
+    <ion-title>Edit Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="edit-head">Choose an emoji</div>
+  <div class="emoji-row">
+    <button *ngFor="let e of emojis" (click)="selected = e" [class.selected]="selected===e">{{ e }}</button>
+  </div>
+  <ion-input [(ngModel)]="text" placeholder="Optional status text" class="status-input"></ion-input>
+  <ion-button expand="block" (click)="save()">Save</ion-button>
+</ion-content>

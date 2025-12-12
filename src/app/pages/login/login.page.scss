@@ -1,0 +1,22 @@
+/* Ensure input text is visible and not overlapped */
+ion-item, ion-input, input, textarea {
+	color: var(--app-text) !important;
+}
+
+.signup-actions, .settings-actions { padding: 16px }
+
+/* Page toolbar/header styles */
+.page-toolbar {
+	padding: 14px 16px;
+	background: var(--surface) !important;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.page-toolbar ion-title { font-size:20px; font-weight:800; color:var(--app-text) }
+
+/* Make placeholders visible */
+ion-input { --placeholder-color: rgba(0,0,0,0.45); }
+ion-label { color: rgba(0,0,0,0.65) }
+
+/* ensure stacked inputs have space from toolbar */
+ion-content { padding-top: 8px }
+

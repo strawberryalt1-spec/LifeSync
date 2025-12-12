@@ -1,0 +1,18 @@
+/* Ensure Notifications page background and header follow theme variables */
+:host {
+	display: block;
+	background: var(--app-bg);
+	color: var(--app-text);
+}
+
+ion-header, ion-toolbar {
+	background: var(--surface) !important;
+	color: var(--app-text) !important;
+}
+
+ion-content {
+	background: transparent;
+}
+
+.notif-list { padding: 12px }
+
